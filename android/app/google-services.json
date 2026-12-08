@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "54008935896",
+    "project_id": "cinescope-project-8b819",
+    "storage_bucket": "cinescope-project-8b819.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:54008935896:android:df62118d337f5531972ead",
+        "android_client_info": {
+          "package_name": "com.example.cinescope_movie_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAhJHkYLA-rI3Nc4FAuhe7AB-mlSKLIHfo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
