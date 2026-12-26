@@ -187,8 +187,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       TextFormField(
                         controller: _emailController,
-                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                          color: Theme.of(context).colorScheme.onSurface,
+                        style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                          color: Theme.of(context).colorScheme.primary,
                         ),
 
                         keyboardType: TextInputType.emailAddress,
@@ -224,8 +224,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       TextFormField(
                         controller: _passwordController,
                         obscureText: hidePassword,
-                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                          color: Theme.of(context).colorScheme.onSurface,
+                        style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                         decoration: InputDecoration(
                           hintText: 'Enter your password',
