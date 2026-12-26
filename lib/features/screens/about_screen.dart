@@ -32,12 +32,9 @@ class AboutScreen extends StatelessWidget {
                       child: const Icon(Icons.arrow_back, size: 18),
                     ),
                     const SizedBox(width: 12),
-                    const Text(
+                    Text(
                       'About CineScope',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: Theme.of(context).textTheme.titleLarge!.copyWith(),
                     ),
                   ],
                 ),

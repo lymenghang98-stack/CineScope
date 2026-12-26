@@ -54,7 +54,7 @@ class Onboading2Screen extends StatelessWidget {
             child: Text(
               'Skip',
               style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                color: Colors.grey.withValues(alpha: 0.5),
+                color: Theme.of(context).colorScheme.onSurface,
                 fontSize: 20,
               ),
             ),
@@ -105,7 +105,7 @@ class Onboading2Screen extends StatelessWidget {
                   Text(
                     'Explore Your Favorite Shows',
                     style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                      color: Theme.of(context).colorScheme.onSurface,
+                      color: Theme.of(context).colorScheme.surface,
                       fontSize: 30,
                     ),
                   ),
@@ -115,8 +115,7 @@ class Onboading2Screen extends StatelessWidget {
                     textAlign: .center,
                     'Find exciting TV series, discover new genres, and \nexplore every reason.',
                     style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                      color: Theme.of(context).colorScheme.onSurface
-                          .withValues(alpha: 0.6),
+                      color: Theme.of(context).colorScheme.onSurface,
                       letterSpacing: 1,
                     ),
                   ),

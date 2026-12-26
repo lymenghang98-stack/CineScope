@@ -34,11 +34,10 @@ class _FullCastPageState extends State<FullCastAndCrew> {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    final cardColor = colorScheme.surfaceContainerLow;
     final accentColor = AppColor.primary;
 
     return Scaffold(
-      backgroundColor: colorScheme.surface,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: FutureBuilder<Map<String, dynamic>>(
           future: creditsFuture,
@@ -92,18 +91,16 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
                         child: Container(
-                          padding: const EdgeInsets.all(9),
+                          padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: cardColor,
+                            color: Theme.of(context).scaffoldBackgroundColor,
                             shape: BoxShape.circle,
-                            border: Border.all(
-                              color: colorScheme.outlineVariant,
-                            ),
+                            border: Border.all(color: colorScheme.outline),
                           ),
                           child: Icon(
                             Icons.arrow_back,
                             size: 20,
-                            color: colorScheme.onSurface,
+                            color: colorScheme.surface,
                           ),
                         ),
                       ),
@@ -117,9 +114,9 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                             Text(
                               'Full Cast & Crew',
                               style: textTheme.titleLarge?.copyWith(
-                                fontSize: 21,
+                                fontSize: 22,
                                 fontWeight: FontWeight.bold,
-                                color: colorScheme.onSurface,
+                                color: colorScheme.surface,
                               ),
                             ),
 
@@ -130,8 +127,8 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: textTheme.bodyMedium?.copyWith(
-                                fontSize: 13,
-                                color: colorScheme.onSurfaceVariant,
+                                fontSize: 16,
+                                color: colorScheme.onSurface,
                               ),
                             ),
                           ],
@@ -141,7 +138,10 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                   ),
                 ),
 
-                Divider(height: 1, color: colorScheme.outlineVariant),
+                Divider(
+                  height: 1,
+                  color: colorScheme.outline.withValues(alpha: 0.5),
+                ),
 
                 // ---------- TABS ----------
                 Padding(
@@ -149,9 +149,9 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                   child: Container(
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: cardColor,
+                      color: Theme.of(context).scaffoldBackgroundColor,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: colorScheme.outlineVariant),
+                      border: Border.all(color: colorScheme.outline),
                     ),
                     child: Row(
                       children: List.generate(tabs.length, (i) {
@@ -173,7 +173,7 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                                 ),
                                 decoration: BoxDecoration(
                                   color: isSelected
-                                      ? colorScheme.surfaceContainerHighest
+                                      ? AppColor.primary
                                       : Colors.transparent,
                                   borderRadius: BorderRadius.circular(8),
                                 ),
@@ -181,13 +181,13 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                                   child: Text(
                                     tabs[i],
                                     style: textTheme.labelLarge?.copyWith(
-                                      fontSize: 13,
+                                      fontSize: 16,
                                       fontWeight: isSelected
                                           ? FontWeight.bold
                                           : FontWeight.w500,
                                       color: isSelected
-                                          ? colorScheme.onSurface
-                                          : colorScheme.onSurfaceVariant,
+                                          ? colorScheme.onPrimary
+                                          : colorScheme.onSurface,
                                     ),
                                   ),
                                 ),
@@ -215,7 +215,7 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                               Text(
                                 'Cast',
                                 style: textTheme.titleLarge?.copyWith(
-                                  fontSize: 20,
+                                  fontSize: 22,
                                   fontWeight: FontWeight.bold,
                                   color: colorScheme.onSurface,
                                 ),
@@ -224,8 +224,8 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                               Text(
                                 '${cast.length}',
                                 style: textTheme.bodyMedium?.copyWith(
-                                  fontSize: 13,
-                                  color: colorScheme.onSurfaceVariant,
+                                  fontSize: 16,
+                                  color: colorScheme.onSurface,
                                 ),
                               ),
                             ],
@@ -244,10 +244,13 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                               margin: const EdgeInsets.only(bottom: 10),
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
-                                color: cardColor,
+                                color: Theme.of(context)
+                                    .scaffoldBackgroundColor,
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
-                                  color: colorScheme.outlineVariant,
+                                  color: colorScheme.outline.withValues(
+                                    alpha: 0.5,
+                                  ),
                                 ),
                               ),
                               child: Row(
@@ -281,9 +284,9 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                                           overflow: TextOverflow.ellipsis,
                                           style: textTheme.titleMedium
                                               ?.copyWith(
-                                                fontSize: 15,
+                                                fontSize: 18,
                                                 fontWeight: FontWeight.bold,
-                                                color: colorScheme.onSurface,
+                                                color: colorScheme.surface,
                                               ),
                                         ),
 
@@ -294,8 +297,8 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                           style: textTheme.bodySmall?.copyWith(
-                                            fontSize: 12,
-                                            color: colorScheme.onSurfaceVariant,
+                                            fontSize: 14,
+                                            color: colorScheme.onSurface,
                                           ),
                                         ),
                                       ],
@@ -313,7 +316,7 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                                     child: Icon(
                                       Icons.chevron_right,
                                       color: colorScheme.onSurfaceVariant,
-                                      size: 22,
+                                      size: 26,
                                     ),
                                   ),
                                 ],
@@ -332,7 +335,7 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                               Text(
                                 'Crew & Direction',
                                 style: textTheme.titleLarge?.copyWith(
-                                  fontSize: 20,
+                                  fontSize: 22,
                                   fontWeight: FontWeight.bold,
                                   color: colorScheme.onSurface,
                                 ),
@@ -341,8 +344,8 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                               Text(
                                 '${crew.length}',
                                 style: textTheme.bodyMedium?.copyWith(
-                                  fontSize: 13,
-                                  color: colorScheme.onSurfaceVariant,
+                                  fontSize: 16,
+                                  color: colorScheme.onSurface,
                                 ),
                               ),
                             ],
@@ -361,11 +364,10 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                               margin: const EdgeInsets.only(bottom: 10),
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
-                                color: cardColor,
+                                color: Theme.of(context)
+                                    .scaffoldBackgroundColor,
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: colorScheme.outlineVariant,
-                                ),
+                                border: Border.all(color: colorScheme.outline),
                               ),
                               child: Row(
                                 children: [
@@ -405,9 +407,9 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                                           overflow: TextOverflow.ellipsis,
                                           style: textTheme.titleMedium
                                               ?.copyWith(
-                                                fontSize: 15,
+                                                fontSize: 18,
                                                 fontWeight: FontWeight.bold,
-                                                color: colorScheme.onSurface,
+                                                color: colorScheme.surface,
                                               ),
                                         ),
 
@@ -418,8 +420,8 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                           style: textTheme.bodySmall?.copyWith(
-                                            fontSize: 12,
-                                            color: colorScheme.onSurfaceVariant,
+                                            fontSize: 14,
+                                            color: colorScheme.onSurface,
                                           ),
                                         ),
                                       ],
@@ -434,16 +436,15 @@ class _FullCastPageState extends State<FullCastAndCrew> {
                                       vertical: 5,
                                     ),
                                     decoration: BoxDecoration(
-                                      color:
-                                          colorScheme.surfaceContainerHighest,
+                                      color: AppColor.lightBorder,
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Text(
                                       c['department'] ?? 'Other',
                                       style: textTheme.labelSmall?.copyWith(
-                                        fontSize: 11,
+                                        fontSize: 14,
                                         fontWeight: FontWeight.w600,
-                                        color: colorScheme.onSurfaceVariant,
+                                        color: AppColor.darkText,
                                       ),
                                     ),
                                   ),

@@ -15,7 +15,6 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const bgColor = Color(0xFF0D0D12);
     const cardColor = Color(0xFF16161D);
     const purple = Color(0xFF8B5CF6);
 
@@ -25,7 +24,7 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
     );
 
     return Scaffold(
-      backgroundColor: bgColor,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: Column(
           children: [

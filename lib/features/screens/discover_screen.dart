@@ -54,57 +54,16 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             child: Column(
               crossAxisAlignment: .start,
               children: [
-                Row(
-                  mainAxisAlignment: .spaceBetween,
-                  children: [
-                    Text(
-                      'Discover',
-                      style: Theme.of(context).textTheme.displayLarge!.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
-                    ),
-
-                    ElevatedButton.icon(
-                      onPressed: () {},
-                      style: ButtonStyle(
-                        padding: WidgetStatePropertyAll(
-                          EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                        ),
-                        backgroundColor: WidgetStatePropertyAll(
-                          Theme.of(context).colorScheme.onSurface,
-                        ),
-
-                        side: WidgetStatePropertyAll(
-                          BorderSide(
-                            color: const Color.fromARGB(48, 158, 158, 158),
-                            width: 1,
-                          ),
-                        ),
-                      ),
-                      icon: Icon(
-                        Icons.tune,
-                        color: Theme.of(context).colorScheme.surface,
-                        size: 22,
-                      ),
-
-                      label: Text(
-                        'Filters',
-                        style: Theme.of(context).textTheme.headlineLarge!
-                            .copyWith(
-                              color: Theme.of(context).colorScheme.surface,
-                              fontSize: 18,
-
-                              letterSpacing: 0.5,
-                            ),
-                      ),
-                    ),
-                  ],
+                Text(
+                  'Discover',
+                  style: Theme.of(context).textTheme.displayLarge!
+                      .copyWith(color: Theme.of(context).colorScheme.surface),
                 ),
 
                 Text(
                   "Find something you'll love. ",
                   style: Theme.of(context).textTheme.headlineMedium!
-                      .copyWith(color: Colors.grey),
+                      .copyWith(color: Theme.of(context).colorScheme.onSurface),
                 ),
 
                 SizedBox(height: 20),
@@ -112,7 +71,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadiusGeometry.circular(24),
                   ),
-                  color: const Color.fromARGB(19, 170, 168, 168),
+                  color: AppColor.lightBorder,
                   child: Padding(
                     padding: const EdgeInsets.all(12.0),
                     child: Row(
@@ -268,12 +227,14 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                                 provider.loadMoreTitles(isMovies: isSelected);
                               },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color.fromARGB(
-                            48,
-                            158,
-                            158,
-                            158,
+                          side: BorderSide(
+                            color: Theme.of(context).colorScheme.outline
+                                .withValues(alpha: 0.5),
+                            width: 1,
                           ),
+
+                          backgroundColor: Theme.of(context)
+                              .scaffoldBackgroundColor,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(20),
@@ -286,7 +247,11 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                             : Text(
                                 hasMore ? 'Load More Titles' : 'No More Titles',
                                 style: Theme.of(context).textTheme.titleLarge!
-                                    .copyWith(color: AppColor.lightText),
+                                    .copyWith(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .surface,
+                                    ),
                               ),
                       ),
                     );

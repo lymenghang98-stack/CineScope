@@ -63,7 +63,7 @@ class _SeeAllScreenState extends State<SeeAllScreen> {
             Text(
               selectedCategory.displayName,
               style: Theme.of(context).textTheme.displayLarge!.copyWith(
-                color: Theme.of(context).colorScheme.onSurface,
+                color: Theme.of(context).colorScheme.surface,
                 fontSize: 28,
               ),
             ),
@@ -74,15 +74,21 @@ class _SeeAllScreenState extends State<SeeAllScreen> {
         actions: [
           Text(
             '${filtersMovie.length} titles',
-            style: Theme.of(context).textTheme.titleLarge!
-                .copyWith(color: Colors.grey, letterSpacing: 2),
+            style: Theme.of(context).textTheme.titleLarge!.copyWith(
+              color: Theme.of(context).colorScheme.onSurface,
+              letterSpacing: 2,
+            ),
           ),
         ],
       ),
       body: Column(
         children: [
           SizedBox(height: 10),
-          Divider(color: const Color.fromARGB(62, 158, 158, 158), height: 1),
+
+          Divider(
+            color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.5),
+            height: 1,
+          ),
 
           Expanded(
             child: SingleChildScrollView(
@@ -130,7 +136,7 @@ class _SeeAllScreenState extends State<SeeAllScreen> {
                                           .copyWith(
                                             color: Theme.of(context)
                                                 .colorScheme
-                                                .onSurface,
+                                                .onPrimary,
                                             letterSpacing: 0.5,
                                           )
                                     : Theme.of(context).textTheme.titleLarge!

@@ -73,11 +73,10 @@ class _ActorDetailState extends State<ActorDetail> {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    final cardColor = colorScheme.surfaceContainerLow;
     final accentColor = AppColor.primary;
 
     return Scaffold(
-      backgroundColor: colorScheme.surface,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: FutureBuilder<Map<String, dynamic>>(
           future: actorFuture,
@@ -176,18 +175,16 @@ class _ActorDetailState extends State<ActorDetail> {
                         GestureDetector(
                           onTap: () => Navigator.pop(context),
                           child: Container(
-                            padding: const EdgeInsets.all(9),
+                            padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: cardColor,
+                              color: Theme.of(context).scaffoldBackgroundColor,
                               shape: BoxShape.circle,
-                              border: Border.all(
-                                color: colorScheme.outlineVariant,
-                              ),
+                              border: Border.all(color: colorScheme.outline),
                             ),
                             child: Icon(
                               Icons.arrow_back,
                               size: 20,
-                              color: colorScheme.onSurface,
+                              color: colorScheme.surface,
                             ),
                           ),
                         ),
@@ -199,14 +196,17 @@ class _ActorDetailState extends State<ActorDetail> {
                           style: textTheme.titleLarge?.copyWith(
                             fontSize: 21,
                             fontWeight: FontWeight.bold,
-                            color: colorScheme.onSurface,
+                            color: colorScheme.surface,
                           ),
                         ),
                       ],
                     ),
                   ),
 
-                  Divider(height: 1, color: colorScheme.outlineVariant),
+                  Divider(
+                    height: 1,
+                    color: colorScheme.outline.withValues(alpha: 0.5),
+                  ),
 
                   Padding(
                     padding: const EdgeInsets.all(16),
@@ -260,7 +260,7 @@ class _ActorDetailState extends State<ActorDetail> {
                                     child: Text(
                                       department,
                                       style: textTheme.labelSmall?.copyWith(
-                                        fontSize: 11,
+                                        fontSize: 14,
                                         fontWeight: FontWeight.w600,
                                         color: colorScheme.onPrimaryContainer,
                                       ),
@@ -274,7 +274,7 @@ class _ActorDetailState extends State<ActorDetail> {
                                     style: textTheme.titleLarge?.copyWith(
                                       fontSize: 22,
                                       fontWeight: FontWeight.bold,
-                                      color: colorScheme.onSurface,
+                                      color: colorScheme.surface,
                                     ),
                                   ),
 
@@ -283,9 +283,9 @@ class _ActorDetailState extends State<ActorDetail> {
                                   Text(
                                     'Born $birthday • $placeOfBirth',
                                     style: textTheme.bodySmall?.copyWith(
-                                      fontSize: 12,
+                                      fontSize: 14,
                                       height: 1.4,
-                                      color: colorScheme.onSurfaceVariant,
+                                      color: colorScheme.surface,
                                     ),
                                   ),
                                 ],
@@ -302,7 +302,7 @@ class _ActorDetailState extends State<ActorDetail> {
                           style: textTheme.titleLarge?.copyWith(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
-                            color: colorScheme.onSurface,
+                            color: colorScheme.surface,
                           ),
                         ),
 
@@ -315,9 +315,9 @@ class _ActorDetailState extends State<ActorDetail> {
                               ? TextOverflow.visible
                               : TextOverflow.ellipsis,
                           style: textTheme.bodyMedium?.copyWith(
-                            fontSize: 14,
+                            fontSize: 16,
                             height: 1.6,
-                            color: colorScheme.onSurfaceVariant,
+                            color: colorScheme.onSurface,
                           ),
                         ),
 
@@ -349,7 +349,7 @@ class _ActorDetailState extends State<ActorDetail> {
                           style: textTheme.titleLarge?.copyWith(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
-                            color: colorScheme.onSurface,
+                            color: colorScheme.surface,
                           ),
                         ),
 
@@ -376,13 +376,16 @@ class _ActorDetailState extends State<ActorDetail> {
                                     );
 
                                     return Container(
-                                      width: 125,
-                                      margin: const EdgeInsets.only(right: 12),
+                                      width: 150,
+                                      margin: const EdgeInsets.only(right: 14),
                                       decoration: BoxDecoration(
-                                        color: cardColor,
+                                        color: Theme.of(context)
+                                            .scaffoldBackgroundColor,
                                         borderRadius: BorderRadius.circular(10),
                                         border: Border.all(
-                                          color: colorScheme.outlineVariant,
+                                          color: colorScheme.outline.withValues(
+                                            alpha: 0.5,
+                                          ),
                                         ),
                                       ),
                                       child: Column(
@@ -432,11 +435,11 @@ class _ActorDetailState extends State<ActorDetail> {
                                                       TextOverflow.ellipsis,
                                                   style: textTheme.titleSmall
                                                       ?.copyWith(
-                                                        fontSize: 12,
+                                                        fontSize: 14,
                                                         fontWeight:
                                                             FontWeight.bold,
-                                                        color: colorScheme
-                                                            .onSurface,
+                                                        color:
+                                                            colorScheme.surface,
                                                       ),
                                                 ),
 
@@ -450,9 +453,9 @@ class _ActorDetailState extends State<ActorDetail> {
                                                       TextOverflow.ellipsis,
                                                   style: textTheme.bodySmall
                                                       ?.copyWith(
-                                                        fontSize: 11,
+                                                        fontSize: 12,
                                                         color: colorScheme
-                                                            .onSurfaceVariant,
+                                                            .onSurface,
                                                       ),
                                                 ),
                                               ],
@@ -473,7 +476,7 @@ class _ActorDetailState extends State<ActorDetail> {
                           style: textTheme.titleLarge?.copyWith(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
-                            color: colorScheme.onSurface,
+                            color: colorScheme.surface,
                           ),
                         ),
 
@@ -483,10 +486,10 @@ class _ActorDetailState extends State<ActorDetail> {
                         Container(
                           padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
-                            color: cardColor,
+                            color: Theme.of(context).scaffoldBackgroundColor,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                              color: colorScheme.outlineVariant,
+                              color: colorScheme.outline.withValues(alpha: 0.5),
                             ),
                           ),
                           child: Row(
@@ -513,8 +516,7 @@ class _ActorDetailState extends State<ActorDetail> {
                                       ),
                                       decoration: BoxDecoration(
                                         color: isSelected
-                                            ? colorScheme
-                                                  .surfaceContainerHighest
+                                            ? AppColor.primary
                                             : Colors.transparent,
                                         borderRadius: BorderRadius.circular(8),
                                       ),
@@ -522,13 +524,13 @@ class _ActorDetailState extends State<ActorDetail> {
                                         child: Text(
                                           '$title (${index == 0 ? movies.length : tvShows.length})',
                                           style: textTheme.labelLarge?.copyWith(
-                                            fontSize: 13,
+                                            fontSize: 16,
                                             fontWeight: isSelected
                                                 ? FontWeight.bold
                                                 : FontWeight.w500,
                                             color: isSelected
-                                                ? colorScheme.onSurface
-                                                : colorScheme.onSurfaceVariant,
+                                                ? colorScheme.surface
+                                                : colorScheme.onSurface,
                                           ),
                                         ),
                                       ),
@@ -551,7 +553,7 @@ class _ActorDetailState extends State<ActorDetail> {
                                 'No ${selectedTab == 0 ? 'movies' : 'TV shows'} available',
                                 style: textTheme.bodyMedium?.copyWith(
                                   fontSize: 14,
-                                  color: colorScheme.onSurfaceVariant,
+                                  color: colorScheme.onSurface,
                                 ),
                               ),
                             ),
@@ -567,10 +569,13 @@ class _ActorDetailState extends State<ActorDetail> {
                               margin: const EdgeInsets.only(bottom: 10),
                               padding: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
-                                color: cardColor,
+                                color: Theme.of(context)
+                                    .scaffoldBackgroundColor,
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
-                                  color: colorScheme.outlineVariant,
+                                  color: colorScheme.outline.withValues(
+                                    alpha: 0.5,
+                                  ),
                                 ),
                               ),
                               child: Row(
@@ -611,9 +616,9 @@ class _ActorDetailState extends State<ActorDetail> {
                                           overflow: TextOverflow.ellipsis,
                                           style: textTheme.titleMedium
                                               ?.copyWith(
-                                                fontSize: 15,
+                                                fontSize: 16,
                                                 fontWeight: FontWeight.bold,
-                                                color: colorScheme.onSurface,
+                                                color: colorScheme.surface,
                                               ),
                                         ),
 
@@ -624,8 +629,8 @@ class _ActorDetailState extends State<ActorDetail> {
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                           style: textTheme.bodySmall?.copyWith(
-                                            fontSize: 12,
-                                            color: colorScheme.onSurfaceVariant,
+                                            fontSize: 14,
+                                            color: colorScheme.onSurface,
                                           ),
                                         ),
                                       ],
@@ -637,9 +642,9 @@ class _ActorDetailState extends State<ActorDetail> {
                                   Text(
                                     _getYear(_getReleaseDate(item)),
                                     style: textTheme.bodySmall?.copyWith(
-                                      fontSize: 12,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.w500,
-                                      color: colorScheme.onSurfaceVariant,
+                                      color: colorScheme.onSurface,
                                     ),
                                   ),
                                 ],

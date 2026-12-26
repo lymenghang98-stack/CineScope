@@ -54,8 +54,9 @@ class Onboading1Screen extends StatelessWidget {
             child: Text(
               'Skip',
               style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                color: Colors.grey.withValues(alpha: 0.5),
-                fontSize: 20,
+                color: Theme.of(context).colorScheme.onSurface,
+
+                fontSize: 14,
               ),
             ),
           ),
@@ -105,7 +106,7 @@ class Onboading1Screen extends StatelessWidget {
                   Text(
                     'Discover Amazing Movies',
                     style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                      color: Theme.of(context).colorScheme.onSurface,
+                      color: Theme.of(context).colorScheme.surface,
                       fontSize: 30,
                     ),
                   ),
@@ -115,8 +116,7 @@ class Onboading1Screen extends StatelessWidget {
                     textAlign: .center,
                     'Explore treding, popular, and top-rated moives \nfrom around the world',
                     style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                      color: Theme.of(context).colorScheme.onSurface
-                          .withValues(alpha: 0.6),
+                      color: Theme.of(context).colorScheme.onSurface,
                       letterSpacing: 1,
                     ),
                   ),

@@ -1,5 +1,4 @@
 import 'package:cinescope_movie_app/features/constants/colors/app_color.dart';
-import 'package:cinescope_movie_app/features/screens/auth/forgot_password.dart';
 import 'package:cinescope_movie_app/features/screens/auth/register_screen.dart';
 import 'package:cinescope_movie_app/features/screens/auth/services/auth_service.dart';
 import 'package:cinescope_movie_app/features/screens/bottom_nav_screen.dart';
@@ -120,7 +119,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   OutlineInputBorder get inputBorder => OutlineInputBorder(
     borderRadius: BorderRadius.circular(8),
-    borderSide: const BorderSide(color: Colors.white12),
+    borderSide: const BorderSide(color: AppColor.lightBorder),
   );
 
   @override
@@ -161,7 +160,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           'Welcome Back',
                           style: Theme.of(context).textTheme.displayLarge!
                               .copyWith(
-                                color: Theme.of(context).colorScheme.onSurface,
+                                color: Theme.of(context).colorScheme.surface,
                               ),
                         ),
                       ),
@@ -171,17 +170,18 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Text(
                           'Sign in to your CineScope account.',
                           style: Theme.of(context).textTheme.titleLarge!
-                              .copyWith(color: Colors.grey),
+                              .copyWith(
+                                color: Theme.of(context).colorScheme.onSurface,
+                              ),
                         ),
                       ),
                       const SizedBox(height: 24),
 
                       Text(
                         'Email',
-                        style: Theme.of(context).textTheme.titleMedium!
-                            .copyWith(
-                              color: Theme.of(context).colorScheme.onSurface,
-                            ),
+                        style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
                       ),
                       const SizedBox(height: 6),
 
@@ -232,8 +232,11 @@ class _LoginScreenState extends State<LoginScreen> {
                           filled: true,
 
                           isDense: true,
+
                           enabledBorder: inputBorder,
+
                           focusedBorder: inputBorder.copyWith(),
+
                           suffixIcon: IconButton(
                             icon: Icon(
                               hidePassword
@@ -287,21 +290,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                     ),
                               ),
                             ],
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const ForgotPassword(),
-                                ),
-                              );
-                            },
-                            child: Text(
-                              'Forgot Passowrd',
-                              style: Theme.of(context).textTheme.titleSmall!
-                                  .copyWith(color: AppColor.primary),
-                            ),
                           ),
                         ],
                       ),

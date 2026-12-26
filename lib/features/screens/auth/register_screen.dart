@@ -139,7 +139,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   // Same form label style as LoginScreen
   TextStyle _labelStyle(BuildContext context) {
-    return Theme.of(context).textTheme.titleMedium!
+    return Theme.of(context).textTheme.titleLarge!
         .copyWith(color: Theme.of(context).colorScheme.onSurface);
   }
 
@@ -175,13 +175,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       .copyWith(
                                         color: Theme.of(context)
                                             .colorScheme
-                                            .onSurface,
+                                            .surface,
                                       ),
                                 ),
                                 Text(
                                   'Join CineScope to track your favorites.',
                                   style: Theme.of(context).textTheme.titleLarge!
-                                      .copyWith(color: Colors.grey),
+                                      .copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSurface,
+                                      ),
                                 ),
                               ],
                             ),

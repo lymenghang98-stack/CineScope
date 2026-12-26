@@ -25,9 +25,10 @@ class DiscoverCard extends StatelessWidget {
       child: Container(
         width: 220,
         decoration: BoxDecoration(
+          color: Theme.of(context).scaffoldBackgroundColor,
           border: Border.all(
-            color: const Color.fromARGB(80, 158, 158, 158),
-            width: 2,
+            color: Theme.of(context).colorScheme.outline,
+            width: 1,
           ),
           borderRadius: BorderRadius.circular(12),
         ),
@@ -160,13 +161,14 @@ class DiscoverCard extends StatelessWidget {
                       movie.title,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface,
+                        color: Theme.of(context).colorScheme.surface,
                       ),
                     ),
+
                     Text(
                       year,
                       style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                        color: const Color.fromARGB(171, 158, 158, 158),
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                   ],

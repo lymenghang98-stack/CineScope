@@ -95,7 +95,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
       appBar: AppBar(
         toolbarHeight: 70,
+
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+
         automaticallyImplyLeading: false,
 
         title: Row(
@@ -119,13 +121,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 Text(
                   'Welcome to CineScope',
                   style: Theme.of(context).textTheme.bodyLarge!
-                      .copyWith(color: Colors.grey.withValues(alpha: 1)),
+                      .copyWith(color: Theme.of(context).colorScheme.onSurface),
                 ),
 
                 Text(
                   authProvider.isLoading ? 'Loading...' : authProvider.username,
                   style: Theme.of(context).textTheme.titleLarge!
-                      .copyWith(color: Theme.of(context).colorScheme.onSurface),
+                      .copyWith(color: Theme.of(context).colorScheme.surface),
                 ),
               ],
             ),
@@ -139,12 +141,12 @@ class _HomeScreenState extends State<HomeScreen> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: Theme.of(context).colorScheme.primary,
-                width: 1.5,
+                color: Theme.of(context).colorScheme.outline,
+                width: 1,
               ),
             ),
             child: CircleAvatar(
-              backgroundColor: const Color.fromARGB(47, 117, 117, 117),
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               radius: 24,
               child: IconButton(
                 onPressed: () {
@@ -155,7 +157,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 },
                 icon: Icon(
                   Icons.search,
-                  color: Theme.of(context).colorScheme.primary,
+                  color: Theme.of(context).colorScheme.surface,
                 ),
               ),
             ),
@@ -166,18 +168,17 @@ class _HomeScreenState extends State<HomeScreen> {
           Container(
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(
-                color: Theme.of(context).colorScheme.primary,
-                width: 1.5,
-              ),
+              border: Border.all(color: Theme.of(context).colorScheme.outline),
             ),
             child: CircleAvatar(
-              backgroundColor: const Color.fromARGB(47, 117, 117, 117),
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               radius: 24,
               child: Badge(
                 badgeAnimation: BadgeAnimation.fade(
                   animationDuration: const Duration(seconds: 3),
+
                   toAnimate: true,
+
                   loopAnimation: false,
                 ),
 
@@ -194,7 +195,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
                   icon: Icon(
                     Icons.notifications_outlined,
-                    color: Theme.of(context).colorScheme.primary,
+                    color: Theme.of(context).colorScheme.surface,
+                    weight: 1,
                   ),
                 ),
               ),
@@ -207,9 +209,9 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           const SizedBox(height: 10),
 
-          const Divider(color: Color.fromARGB(62, 158, 158, 158), height: 1),
-
-          const SizedBox(height: 10),
+          Divider(
+            color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.5),
+          ),
 
           Expanded(
             child: Padding(
@@ -256,7 +258,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                               decoration: BoxDecoration(
                                 border: Border.all(
-                                  color: AppColor.border,
+                                  color: AppColor.lightBorder,
                                   width: 1.5,
                                 ),
 
@@ -361,7 +363,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                               color: AppColor.cardColor,
 
                                               border: Border.all(
-                                                color: AppColor.border,
+                                                color: AppColor.lightBorder,
                                               ),
 
                                               borderRadius:
@@ -555,7 +557,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           Row(
                             children: [
                               CircleAvatar(
-                                backgroundColor: AppColor.border,
+                                backgroundColor: AppColor.lightBorder,
                                 radius: 20,
 
                                 child: IconButton(
@@ -573,7 +575,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               const SizedBox(width: 10),
 
                               CircleAvatar(
-                                backgroundColor: AppColor.border,
+                                backgroundColor: AppColor.lightBorder,
                                 radius: 20,
 
                                 child: IconButton(
@@ -605,7 +607,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                           style: Theme.of(context).textTheme.headlineLarge!
                               .copyWith(
-                                color: Theme.of(context).colorScheme.onSurface,
+                                color: Theme.of(context).colorScheme.surface,
                                 fontSize: 28,
                               ),
                         ),
@@ -685,7 +687,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                           style: Theme.of(context).textTheme.headlineLarge!
                               .copyWith(
-                                color: Theme.of(context).colorScheme.onSurface,
+                                color: Theme.of(context).colorScheme.surface,
                                 fontSize: 28,
                               ),
                         ),
@@ -758,7 +760,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                           style: Theme.of(context).textTheme.headlineLarge!
                               .copyWith(
-                                color: Theme.of(context).colorScheme.onSurface,
+                                color: Theme.of(context).colorScheme.surface,
                                 fontSize: 28,
                               ),
                         ),
@@ -831,7 +833,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                           style: Theme.of(context).textTheme.headlineLarge!
                               .copyWith(
-                                color: Theme.of(context).colorScheme.onSurface,
+                                color: Theme.of(context).colorScheme.surface,
                                 fontSize: 28,
                               ),
                         ),
@@ -904,7 +906,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                           style: Theme.of(context).textTheme.headlineLarge!
                               .copyWith(
-                                color: Theme.of(context).colorScheme.onSurface,
+                                color: Theme.of(context).colorScheme.surface,
                                 fontSize: 28,
                               ),
                         ),
@@ -977,7 +979,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                           style: Theme.of(context).textTheme.headlineLarge!
                               .copyWith(
-                                color: Theme.of(context).colorScheme.onSurface,
+                                color: Theme.of(context).colorScheme.surface,
                                 fontSize: 28,
                               ),
                         ),

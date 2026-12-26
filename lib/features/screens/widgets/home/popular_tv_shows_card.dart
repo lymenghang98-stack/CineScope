@@ -23,9 +23,10 @@ class PopularTvShowsCard extends StatelessWidget {
       child: Container(
         width: 170,
         decoration: BoxDecoration(
+          color: Theme.of(context).scaffoldBackgroundColor,
           border: Border.all(
-            color: const Color.fromARGB(80, 158, 158, 158),
-            width: 2,
+            color: Theme.of(context).colorScheme.outline,
+            width: 1,
           ),
           borderRadius: BorderRadius.circular(12),
         ),
@@ -112,13 +113,14 @@ class PopularTvShowsCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       movie.title,
                       style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface,
+                        color: Theme.of(context).colorScheme.surface,
                       ),
                     ),
                     Text(
                       year,
-                      style: Theme.of(context).textTheme.titleMedium!
-                          .copyWith(color: Colors.grey),
+                      style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                        color: Theme.of(context).colorScheme.onSurface,
+                      ),
                     ),
                   ],
                 ),

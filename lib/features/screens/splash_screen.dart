@@ -163,7 +163,7 @@ class SplashScreen extends StatelessWidget {
 
                         side: WidgetStatePropertyAll(
                           BorderSide(
-                            color: AppColor.border.withValues(alpha: 0.3),
+                            color: AppColor.lightText.withValues(alpha: 0.3),
                             width: 1,
                           ),
                         ),

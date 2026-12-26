@@ -1,3 +1,4 @@
+import 'package:cinescope_movie_app/features/constants/colors/app_color.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -34,10 +35,7 @@ class _SettingScreenState extends State<SettingScreen> {
       builder: (dialogContext) {
         return SimpleDialog(
           backgroundColor: cardColor,
-          title: const Text(
-            'Select Language',
-            style: TextStyle(color: Colors.white),
-          ),
+          title: Text('Select Language', style: TextStyle(color: Colors.white)),
           children: [
             RadioGroup<String>(
               groupValue: selectedLanguage,
@@ -58,7 +56,7 @@ class _SettingScreenState extends State<SettingScreen> {
                     activeColor: purple,
                     title: Text(
                       language,
-                      style: const TextStyle(color: Colors.white),
+                      style: TextStyle(color: Colors.white),
                     ),
                   );
                 }).toList(),
@@ -253,7 +251,10 @@ class _SettingScreenState extends State<SettingScreen> {
             'title': 'Language',
             'trailing': Text(
               selectedLanguage,
-              style: const TextStyle(fontSize: 10, color: Colors.grey),
+              style: TextStyle(
+                fontSize: 14,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
           },
           {
@@ -292,15 +293,18 @@ class _SettingScreenState extends State<SettingScreen> {
             'title': 'Clear Search History',
             'trailing': const Icon(
               Icons.delete_outline,
-              size: 16,
+              size: 26,
               color: Colors.grey,
             ),
           },
           {
             'title': 'Clear Cache',
-            'trailing': const Text(
+            'trailing': Text(
               '12 MB',
-              style: TextStyle(fontSize: 10, color: Colors.grey),
+              style: TextStyle(
+                fontSize: 14,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
           },
         ],
@@ -312,7 +316,7 @@ class _SettingScreenState extends State<SettingScreen> {
             'title': 'Edit Profile',
             'trailing': const Icon(
               Icons.chevron_right,
-              size: 16,
+              size: 26,
               color: Colors.grey,
             ),
           },
@@ -320,7 +324,7 @@ class _SettingScreenState extends State<SettingScreen> {
             'title': 'Change Password',
             'trailing': const Icon(
               Icons.chevron_right,
-              size: 16,
+              size: 26,
               color: Colors.grey,
             ),
           },
@@ -332,16 +336,19 @@ class _SettingScreenState extends State<SettingScreen> {
         'rows': [
           {
             'title': 'App Version',
-            'trailing': const Text(
+            'trailing': Text(
               '1.1.0',
-              style: TextStyle(fontSize: 10, color: Colors.grey),
+              style: TextStyle(
+                fontSize: 16,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
           },
           {
             'title': 'About CineScope',
             'trailing': const Icon(
               Icons.chevron_right,
-              size: 16,
+              size: 26,
               color: Colors.grey,
             ),
           },
@@ -363,19 +370,29 @@ class _SettingScreenState extends State<SettingScreen> {
                   InkWell(
                     onTap: () => Navigator.pop(context),
                     child: Container(
-                      padding: const EdgeInsets.all(8),
+                      padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: cardColor,
+                        color: Theme.of(context).scaffoldBackgroundColor,
                         shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white24),
+                        border: Border.all(
+                          color: Theme.of(context).colorScheme.outline,
+                        ),
                       ),
-                      child: const Icon(Icons.arrow_back, size: 18),
+                      child: Icon(
+                        Icons.arrow_back,
+                        size: 18,
+                        color: Theme.of(context).colorScheme.surface,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Text(
+                  Text(
                     'Settings',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).colorScheme.surface,
+                    ),
                   ),
                 ],
               ),
@@ -383,9 +400,10 @@ class _SettingScreenState extends State<SettingScreen> {
               const SizedBox(height: 20),
 
               // ---------- APPEARANCE ----------
-              const Text(
+              Text(
                 'APPEARANCE',
-                style: TextStyle(fontSize: 9, color: Colors.grey),
+                style: Theme.of(context).textTheme.titleLarge!
+                    .copyWith(color: Theme.of(context).colorScheme.onSurface),
               ),
 
               const SizedBox(height: 6),
@@ -393,27 +411,31 @@ class _SettingScreenState extends State<SettingScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: cardColor,
+                  color: Theme.of(context).scaffoldBackgroundColor,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.white12),
+                  border: Border.all(
+                    color: Theme.of(context).colorScheme.outline
+                        .withValues(alpha: 0.5),
+                  ),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Theme Mode',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 22,
                         fontWeight: FontWeight.bold,
+                        color: Theme.of(context).colorScheme.surface,
                       ),
                     ),
 
                     const SizedBox(height: 8),
 
                     Container(
-                      padding: const EdgeInsets.all(3),
+                      padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
-                        color: Colors.black,
+                        color: AppColor.lightBorder,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Row(
@@ -431,7 +453,7 @@ class _SettingScreenState extends State<SettingScreen> {
                                 ),
                                 decoration: BoxDecoration(
                                   color: isSelected
-                                      ? cardColor
+                                      ? AppColor.primary
                                       : Colors.transparent,
                                   borderRadius: BorderRadius.circular(6),
                                 ),
@@ -439,13 +461,13 @@ class _SettingScreenState extends State<SettingScreen> {
                                   child: Text(
                                     themeLabels[i],
                                     style: TextStyle(
-                                      fontSize: 10,
+                                      fontSize: 16,
                                       fontWeight: isSelected
                                           ? FontWeight.bold
                                           : FontWeight.normal,
                                       color: isSelected
                                           ? Colors.white
-                                          : Colors.grey,
+                                          : AppColor.bgColor,
                                     ),
                                   ),
                                 ),
@@ -472,16 +494,21 @@ class _SettingScreenState extends State<SettingScreen> {
                     children: [
                       Text(
                         section['label'] as String,
-                        style: const TextStyle(fontSize: 9, color: Colors.grey),
+                        style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                          color: Theme.of(context).colorScheme.onSurface,
+                        ),
                       ),
 
                       const SizedBox(height: 6),
 
                       Container(
                         decoration: BoxDecoration(
-                          color: cardColor,
+                          color: Theme.of(context).scaffoldBackgroundColor,
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: Colors.white12),
+                          border: Border.all(
+                            color: Theme.of(context).colorScheme.outline
+                                .withValues(alpha: 0.5),
+                          ),
                         ),
                         child: Column(
                           children: List.generate(rows.length, (i) {
@@ -510,11 +537,13 @@ class _SettingScreenState extends State<SettingScreen> {
                                         Text(
                                           title,
                                           style: TextStyle(
-                                            fontSize: 11,
+                                            fontSize: 16,
                                             fontWeight: FontWeight.bold,
                                             color: isRed
                                                 ? Colors.redAccent
-                                                : Colors.white,
+                                                : Theme.of(context)
+                                                      .colorScheme
+                                                      .surface,
                                           ),
                                         ),
                                         row['trailing'] as Widget,
@@ -524,9 +553,9 @@ class _SettingScreenState extends State<SettingScreen> {
                                 ),
 
                                 if (i != rows.length - 1)
-                                  const Divider(
+                                  Divider(
                                     height: 1,
-                                    color: Colors.white12,
+                                    color: AppColor.darkBorder,
                                   ),
                               ],
                             );

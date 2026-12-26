@@ -1,4 +1,3 @@
-
 import 'package:cinescope_movie_app/features/constants/colors/app_color.dart';
 import 'package:cinescope_movie_app/features/movies/models/movie_model.dart';
 import 'package:cinescope_movie_app/features/screens/movie_detail_screen.dart';
@@ -24,9 +23,10 @@ class RecommendedMoviesCard extends StatelessWidget {
       child: Container(
         width: 170,
         decoration: BoxDecoration(
+          color: Theme.of(context).scaffoldBackgroundColor,
           border: Border.all(
-            color: const Color.fromARGB(80, 158, 158, 158),
-            width: 2,
+            color: Theme.of(context).colorScheme.outline,
+            width: 1,
           ),
           borderRadius: BorderRadius.circular(12),
         ),
@@ -98,10 +98,7 @@ class RecommendedMoviesCard extends StatelessWidget {
                             ],
                           ),
                         ),
-                        FavoriteIconButton(
-                          movie: movie,
-                          mediaType: 'movie',
-                        ),
+                        FavoriteIconButton(movie: movie, mediaType: 'movie'),
                       ],
                     ),
                   ),
@@ -116,13 +113,13 @@ class RecommendedMoviesCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       movie.title,
                       style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface,
+                        color: Theme.of(context).colorScheme.surface,
                       ),
                     ),
                     Text(
                       year,
                       style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                        color: Colors.grey,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                   ],

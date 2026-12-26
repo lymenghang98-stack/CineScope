@@ -90,7 +90,7 @@ class Onboading3Screen extends StatelessWidget {
                     textAlign: .center,
                     'Everything About \nEntertainments',
                     style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                      color: Theme.of(context).colorScheme.onSurface,
+                      color: Theme.of(context).colorScheme.surface,
                       fontSize: 30,
                     ),
                   ),
@@ -100,8 +100,7 @@ class Onboading3Screen extends StatelessWidget {
                     textAlign: .center,
                     'Watch trailers, explore cast information, and save \nyour favorite content.',
                     style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                      color: Theme.of(context).colorScheme.onSurface
-                          .withValues(alpha: 0.6),
+                      color: Theme.of(context).colorScheme.onSurface,
                       letterSpacing: 1,
                     ),
                   ),

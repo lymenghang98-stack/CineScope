@@ -46,9 +46,8 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                 children: [
                   Text(
                     'My Favorites',
-                    style: Theme.of(context).textTheme.displayLarge!.copyWith(
-                      color: Theme.of(context).colorScheme.onSurface,
-                    ),
+                    style: Theme.of(context).textTheme.displayLarge!
+                        .copyWith(color: Theme.of(context).colorScheme.surface),
                   ),
 
                   const SizedBox(height: 5),
@@ -188,10 +187,10 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                         return Card(
                           child: Container(
                             decoration: BoxDecoration(
+                              color: Theme.of(context).scaffoldBackgroundColor,
+
                               border: Border.all(
-                                color: Theme.of(context)
-                                    .colorScheme
-                                    .outlineVariant,
+                                color: Theme.of(context).colorScheme.outline,
                                 width: 1,
                               ),
                               borderRadius: BorderRadius.circular(12),
@@ -333,7 +332,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                                               ?.copyWith(
                                                 color: Theme.of(context)
                                                     .colorScheme
-                                                    .onSurface,
+                                                    .surface,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                         ),
@@ -346,7 +345,9 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                                               .textTheme
                                               .bodyLarge
                                               ?.copyWith(
-                                                color: Colors.grey,
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .onSurface,
                                                 fontWeight: .bold,
                                               ),
                                         ),

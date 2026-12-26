@@ -15,7 +15,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
   TextStyle _titleStyle(BuildContext context) {
     return Theme.of(context).textTheme.displayLarge!
-        .copyWith(color: Theme.of(context).colorScheme.onSurface);
+        .copyWith(color: Theme.of(context).colorScheme.surface);
   }
 
   TextStyle _subtitleStyle(BuildContext context) {

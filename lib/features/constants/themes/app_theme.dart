@@ -10,6 +10,15 @@ class AppTheme {
     brightness: .light,
     scaffoldBackgroundColor: AppColor.background,
 
+    colorScheme: ColorScheme.light(
+      surface: AppColor.darkText,
+      onSurface: AppColor.lightGreyText,
+
+      onPrimary: AppColor.lightText,
+
+      outline: AppColor.darkBorder,
+    ),
+
     // Default Text
     fontFamily: GoogleFonts.instrumentSans().fontFamily,
 
@@ -102,9 +111,13 @@ class AppTheme {
   static ThemeData darkTheme = lightTheme.copyWith(
     brightness: .dark,
     scaffoldBackgroundColor: Color(0xFF0D0D12),
-    colorScheme: const ColorScheme.dark(
-      surface: Color(0xFF0D0D12),
-      primary: Colors.white,
+    colorScheme: ColorScheme.dark(
+      surface: AppColor.lightText,
+      onSurface: AppColor.darkGreyText,
+
+      onPrimary: AppColor.darkText,
+
+      outline: AppColor.lightBorder,
     ),
   );
 

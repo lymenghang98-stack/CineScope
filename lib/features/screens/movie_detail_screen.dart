@@ -7,6 +7,7 @@ import 'package:cinescope_movie_app/features/constants/colors/app_color.dart';
 import 'package:cinescope_movie_app/features/movies/models/movie_model.dart';
 import 'package:cinescope_movie_app/features/providers/favorite_provider.dart';
 import 'package:cinescope_movie_app/features/providers/watchlist_provider.dart';
+
 import 'package:cinescope_movie_app/core/network/tmdb_service.dart';
 
 class MovieDetailScreen extends StatelessWidget {
@@ -342,28 +343,6 @@ class MovieDetailScreen extends StatelessWidget {
                       ),
                     ),
 
-                    // Share button.
-                    Positioned(
-                      top: 40,
-                      right: 16,
-                      child: Container(
-                        padding: const EdgeInsets.all(22),
-                        decoration: BoxDecoration(
-                          color: Colors.black54,
-                          shape: BoxShape.circle,
-                          border: BoxBorder.all(
-                            color: Theme.of(context).colorScheme.primary,
-                            width: 1.5,
-                          ),
-                        ),
-                        child: const Icon(
-                          Icons.share,
-                          size: 22,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-
                     Padding(
                       padding: const EdgeInsets.only(
                         top: 210,
@@ -432,7 +411,9 @@ class MovieDetailScreen extends StatelessWidget {
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: textTheme.bodyLarge?.copyWith(
-                                          color: Colors.grey,
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onSurface,
                                         ),
                                       ),
                                     ),
@@ -446,7 +427,7 @@ class MovieDetailScreen extends StatelessWidget {
                                   style: textTheme.displayLarge?.copyWith(
                                     color: Theme.of(context)
                                         .colorScheme
-                                        .onSurface,
+                                        .surface,
 
                                     fontWeight: FontWeight.bold,
                                     fontSize: 28,
@@ -506,17 +487,17 @@ class MovieDetailScreen extends StatelessWidget {
                               vertical: 6,
                             ),
                             decoration: BoxDecoration(
-                              color: colorScheme.surface,
+                              color: Theme.of(context).scaffoldBackgroundColor,
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
-                                color: Theme.of(context).colorScheme.primary,
+                                color: Theme.of(context).colorScheme.outline,
                                 width: 1.5,
                               ),
                             ),
                             child: Text(
                               genre['name'].toString(),
                               style: textTheme.labelLarge?.copyWith(
-                                color: colorScheme.onSurface,
+                                color: colorScheme.surface,
                                 fontSize: 14,
                               ),
                             ),
@@ -592,7 +573,8 @@ class MovieDetailScreen extends StatelessWidget {
                                       vertical: 8,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: colorScheme.surface,
+                                      color: Theme.of(context)
+                                          .scaffoldBackgroundColor,
                                       borderRadius: BorderRadius.circular(10),
                                       border: Border.all(
                                         color: Theme.of(context)
@@ -609,7 +591,7 @@ class MovieDetailScreen extends StatelessWidget {
                                               : Icons.favorite_border,
                                           color: isFavorited
                                               ? AppColor.error
-                                              : colorScheme.onSurface,
+                                              : colorScheme.surface,
                                           size: 18,
                                         ),
                                         const SizedBox(height: 2),
@@ -660,7 +642,8 @@ class MovieDetailScreen extends StatelessWidget {
                                       vertical: 8,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: colorScheme.surface,
+                                      color: Theme.of(context)
+                                          .scaffoldBackgroundColor,
                                       borderRadius: BorderRadius.circular(10),
                                       border: Border.all(
                                         color: Theme.of(context)
@@ -684,7 +667,7 @@ class MovieDetailScreen extends StatelessWidget {
                                         Text(
                                           isInWatchlist ? 'Added' : 'Watchlist',
                                           style: textTheme.labelSmall?.copyWith(
-                                            color: colorScheme.onSurface,
+                                            color: colorScheme.surface,
                                           ),
                                         ),
                                       ],
@@ -722,7 +705,7 @@ class MovieDetailScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(24),
                         decoration: BoxDecoration(
-                          color: colorScheme.surface,
+                          color: Theme.of(context).scaffoldBackgroundColor,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: Theme.of(context).colorScheme.primary,
@@ -790,7 +773,7 @@ class MovieDetailScreen extends StatelessWidget {
                                       value: (voteAverage / 10).clamp(0.0, 1.0),
                                       strokeWidth: 5,
                                       color: AppColor.rating,
-                                      backgroundColor: AppColor.border,
+                                      backgroundColor: AppColor.lightBorder,
                                     ),
                                   ),
                                   Text(
@@ -820,9 +803,9 @@ class MovieDetailScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: colorScheme.surface,
+                          color: Theme.of(context).scaffoldBackgroundColor,
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: AppColor.border),
+                          border: Border.all(color: colorScheme.primary),
                         ),
                         child: GridView.count(
                           crossAxisCount: 2,
@@ -901,9 +884,12 @@ class MovieDetailScreen extends StatelessWidget {
                                 margin: const EdgeInsets.only(right: 8),
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color: colorScheme.surface,
+                                  color: Theme.of(context)
+                                      .scaffoldBackgroundColor,
                                   borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(color: AppColor.border),
+                                  border: Border.all(
+                                    color: colorScheme.primary,
+                                  ),
                                 ),
                                 child: Column(
                                   children: [

@@ -68,10 +68,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       builder: (dialogContext) {
         return AlertDialog(
           backgroundColor: AppColor.cardColor,
-          title: const Text(
-            'Edit Profile',
-            style: TextStyle(color: Colors.white),
-          ),
+          title: Text('Edit Profile', style: TextStyle(color: Colors.white)),
           content: TextField(
             controller: nameController,
             style: const TextStyle(color: Colors.white),
@@ -316,7 +313,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         'Profile',
                         style: Theme.of(context).textTheme.displayLarge!
                             .copyWith(
-                              color: Theme.of(context).colorScheme.onSurface,
+                              color: Theme.of(context).colorScheme.surface,
                             ),
                       ),
                       Container(
@@ -350,9 +347,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   Container(
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: const Color.fromARGB(80, 158, 158, 158),
+                      color: Theme.of(context).scaffoldBackgroundColor,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColor.primary, width: 1.5),
+                      border: Border.all(
+                        color: Theme.of(context).colorScheme.outline,
+                        width: 1,
+                      ),
                     ),
                     child: Row(
                       children: [
@@ -373,7 +373,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             color: Theme.of(context).colorScheme.onSurface,
                           ),
                         ),
+
                         const SizedBox(width: 14),
+
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -386,7 +388,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     .copyWith(
                                       color: Theme.of(context)
                                           .colorScheme
-                                          .onSurface,
+                                          .surface,
                                     ),
                               ),
                               Text(
@@ -420,7 +422,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   child: Text(
                                     'Edit Profile',
                                     style: TextStyle(
-                                      fontSize: 10,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.bold,
                                       color: Theme.of(context)
                                           .colorScheme
@@ -436,7 +438,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                   ),
 
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 20),
 
                   // STATISTICS
                   Row(
@@ -446,9 +448,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           margin: const EdgeInsets.only(right: 8),
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           decoration: BoxDecoration(
-                            color: const Color.fromARGB(80, 158, 158, 158),
+                            color: Theme.of(context).scaffoldBackgroundColor,
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: Colors.white12),
+                            border: Border.all(
+                              color: Theme.of(context).colorScheme.outline,
+                            ),
                           ),
                           child: Column(
                             children: [
@@ -478,14 +482,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     }).toList(),
                   ),
 
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 20),
 
                   // MENU
                   Container(
                     decoration: BoxDecoration(
-                      color: const Color.fromARGB(80, 158, 158, 158),
+                      color: Theme.of(context).scaffoldBackgroundColor,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Colors.white12),
+                      border: Border.all(
+                        color: Theme.of(context).colorScheme.outline
+                            .withValues(alpha: 0.5),
+                      ),
                     ),
                     child: Column(
                       children: [
@@ -517,7 +524,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                               .copyWith(
                                                 color: Theme.of(context)
                                                     .colorScheme
-                                                    .onSurface,
+                                                    .surface,
                                               ),
                                         ),
                                       ),
@@ -530,7 +537,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   ),
                                 ),
                               ),
-                              const Divider(height: 1, color: Colors.white12),
+                              Divider(
+                                height: 2,
+                                color: Theme.of(context).colorScheme.outline
+                                    .withValues(alpha: 0.5),
+                              ),
                             ],
                           );
                         }),

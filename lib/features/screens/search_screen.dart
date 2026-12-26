@@ -149,9 +149,9 @@ class _SearchScreenState extends State<SearchScreen> {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
+        color: Theme.of(context).scaffoldBackgroundColor,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+        border: Border.all(color: Theme.of(context).colorScheme.outline),
       ),
       child: Row(
         children: [
@@ -190,7 +190,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   style: textTheme.titleMedium?.copyWith(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: Theme.of(context).colorScheme.onSurface,
+                    color: Theme.of(context).colorScheme.surface,
                   ),
                 ),
 
@@ -211,7 +211,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         isTvShow ? 'TV Series' : 'Movie',
                         style: textTheme.labelSmall?.copyWith(
                           fontSize: 14,
-                          color: Theme.of(context).colorScheme.onSurface,
+                          color: Theme.of(context).colorScheme.surface,
                         ),
                       ),
                     ),
@@ -222,7 +222,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       getYear(movie.releaseDate),
                       style: textTheme.bodySmall?.copyWith(
                         fontSize: 14,
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                   ],
@@ -559,7 +559,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 style: textTheme.displayLarge?.copyWith(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
-                  color: colorScheme.onSurface,
+                  color: colorScheme.surface,
                 ),
               ),
 
@@ -635,7 +635,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 'Search',
                 style: Theme.of(context).textTheme.displayLarge?.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: Theme.of(context).colorScheme.onSurface,
+                  color: Theme.of(context).colorScheme.surface,
                 ),
               ),
 
@@ -742,7 +742,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   'Popular Searches',
                   style: Theme.of(context).textTheme.displayLarge?.copyWith(
                     fontWeight: FontWeight.bold,
-                    color: Theme.of(context).colorScheme.onSurface,
+                    color: Theme.of(context).colorScheme.surface,
                     fontSize: 28,
                   ),
                 ),
@@ -770,7 +770,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           p,
                           style: Theme.of(context).textTheme.bodyLarge
                               ?.copyWith(
-                                color: Theme.of(context).colorScheme.onSurface,
+                                color: Theme.of(context).colorScheme.surface,
                               ),
                         ),
                       ),

@@ -1,4 +1,3 @@
-
 import 'package:cinescope_movie_app/features/screens/movie_detail_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -52,18 +51,16 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
                         child: Container(
-                          padding: const EdgeInsets.all(8),
+                          padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: colorScheme.surfaceContainerHighest,
+                            color: Theme.of(context).scaffoldBackgroundColor,
                             shape: BoxShape.circle,
-                            border: Border.all(
-                              color: colorScheme.outlineVariant,
-                            ),
+                            border: Border.all(color: colorScheme.outline),
                           ),
                           child: Icon(
                             Icons.arrow_back,
                             size: 20,
-                            color: colorScheme.onSurface,
+                            color: colorScheme.surface,
                           ),
                         ),
                       ),
@@ -77,9 +74,9 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                             Text(
                               'My Watchlist',
                               style: textTheme.titleLarge?.copyWith(
-                                fontSize: 22,
+                                fontSize: 24,
                                 fontWeight: FontWeight.bold,
-                                color: colorScheme.onSurface,
+                                color: colorScheme.surface,
                               ),
                             ),
                             const SizedBox(height: 3),
@@ -87,7 +84,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                               'Keep track of what you want to watch.',
                               style: textTheme.bodyMedium?.copyWith(
                                 fontSize: 13,
-                                color: colorScheme.onSurfaceVariant,
+                                color: colorScheme.onSurface,
                               ),
                             ),
                           ],
@@ -102,11 +99,9 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                   Container(
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: colorScheme.surfaceContainerHighest,
+                      color: Theme.of(context).scaffoldBackgroundColor,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: colorScheme.outlineVariant,
-                      ),
+                      border: Border.all(color: colorScheme.outline),
                     ),
                     child: Row(
                       children: List.generate(tabs.length, (i) {
@@ -120,12 +115,10 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                               });
                             },
                             child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 10,
-                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 10),
                               decoration: BoxDecoration(
                                 color: isSelected
-                                    ? colorScheme.surface
+                                    ? colorScheme.primary
                                     : Colors.transparent,
                                 borderRadius: BorderRadius.circular(8),
                               ),
@@ -133,13 +126,13 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                 child: Text(
                                   tabs[i],
                                   style: textTheme.labelLarge?.copyWith(
-                                    fontSize: 13,
+                                    fontSize: 18,
                                     fontWeight: isSelected
                                         ? FontWeight.bold
                                         : FontWeight.w500,
                                     color: isSelected
-                                        ? colorScheme.onSurface
-                                        : colorScheme.onSurfaceVariant,
+                                        ? colorScheme.onPrimary
+                                        : colorScheme.onSurface,
                                   ),
                                 ),
                               ),
@@ -160,7 +153,6 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                         child: CircularProgressIndicator(),
                       ),
                     )
-
                   // ---------- EMPTY STATE ----------
                   else if (shown.isEmpty)
                     Center(
@@ -180,8 +172,8 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                               selectedTab == 1
                                   ? 'No movies in your watchlist'
                                   : selectedTab == 2
-                                      ? 'No TV shows in your watchlist'
-                                      : 'Your watchlist is empty',
+                                  ? 'No TV shows in your watchlist'
+                                  : 'Your watchlist is empty',
                               textAlign: TextAlign.center,
                               style: textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.bold,
@@ -203,7 +195,6 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                         ),
                       ),
                     )
-
                   // ---------- LIST ----------
                   else
                     ...shown.map((item) {
@@ -217,11 +208,9 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                         margin: const EdgeInsets.only(bottom: 12),
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: colorScheme.surfaceContainerHighest,
+                          color: Theme.of(context).scaffoldBackgroundColor,
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: colorScheme.outlineVariant,
-                          ),
+                          border: Border.all(color: colorScheme.outline),
                         ),
                         child: Row(
                           children: [
@@ -239,14 +228,16 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                       child: Image.network(
                                         'https://image.tmdb.org/t/p/w200${movie.posterPath}',
                                         fit: BoxFit.cover,
-                                        errorBuilder: (context, error, stackTrace) {
-                                          return Icon(
-                                            item.mediaType == 'movie'
-                                                ? Icons.movie
-                                                : Icons.tv,
-                                            color: colorScheme.onSurfaceVariant,
-                                          );
-                                        },
+                                        errorBuilder:
+                                            (context, error, stackTrace) {
+                                              return Icon(
+                                                item.mediaType == 'movie'
+                                                    ? Icons.movie
+                                                    : Icons.tv,
+                                                color: colorScheme
+                                                    .onSurfaceVariant,
+                                              );
+                                            },
                                       ),
                                     )
                                   : Icon(
@@ -269,9 +260,9 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: textTheme.titleMedium?.copyWith(
-                                      fontSize: 15,
+                                      fontSize: 16,
                                       fontWeight: FontWeight.bold,
-                                      color: colorScheme.onSurface,
+                                      color: colorScheme.surface,
                                     ),
                                   ),
 
@@ -282,8 +273,8 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                       Text(
                                         year,
                                         style: textTheme.bodySmall?.copyWith(
-                                          fontSize: 12,
-                                          color: colorScheme.onSurfaceVariant,
+                                          fontSize: 14,
+                                          color: colorScheme.onSurface,
                                         ),
                                       ),
 
@@ -300,7 +291,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                       Text(
                                         movie.voteAverage.toStringAsFixed(1),
                                         style: textTheme.labelMedium?.copyWith(
-                                          fontSize: 12,
+                                          fontSize: 14,
                                           fontWeight: FontWeight.bold,
                                           color: AppColor.rating,
                                         ),
@@ -333,7 +324,7 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                         child: Text(
                                           'View Details',
                                           style: textTheme.labelLarge?.copyWith(
-                                            fontSize: 13,
+                                            fontSize: 14,
                                             fontWeight: FontWeight.bold,
                                             color: AppColor.primary,
                                           ),
@@ -346,14 +337,14 @@ class _WatchlistScreenState extends State<WatchlistScreen> {
                                         onTap: () async {
                                           await watchlistProvider
                                               .removeFromWatchlist(
-                                            movie.id,
-                                            mediaType: item.mediaType,
-                                          );
+                                                movie.id,
+                                                mediaType: item.mediaType,
+                                              );
                                         },
                                         child: Text(
                                           'Remove',
                                           style: textTheme.labelLarge?.copyWith(
-                                            fontSize: 13,
+                                            fontSize: 14,
                                             fontWeight: FontWeight.bold,
                                             color: colorScheme.error,
                                           ),
